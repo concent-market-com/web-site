@@ -4,9 +4,8 @@ compatibility_date = "2026-09-01"
 workers_dev = true
 preview_urls = true
 
-[[routes]]
-pattern = "concent-market.com"
-custom_domain = true
+# concent-market.com and www.concent-market.com are attached as Custom Domains in Cloudflare.
+# CI deploys site code and assets using the individual Worker Editor permission.
 
 [assets]
 binding = "ASSETS"

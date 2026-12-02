@@ -63,6 +63,11 @@ export function siteWorker(routes) {
   return {
     async fetch(request, env, ctx) {
       const url = new URL(request.url);
+      if (url.hostname === 'www.concent-market.com') {
+        url.protocol = 'https:';
+        url.host = 'concent-market.com';
+        return Response.redirect(url, 301);
+      }
 
       const path = url.pathname;
       if (path.startsWith('/_markdown/')) return new Response(null, { status: 404 });
