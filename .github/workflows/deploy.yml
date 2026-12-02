@@ -14,9 +14,13 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci && npm run build -- --configuration=production
+      - name: Exclude the review version from search
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          printf '\n/*\n  X-Robots-Tag: noindex\n' >> dist/browser/_headers
       - uses: cloudflare/wrangler-action@v3
         with:
           wranglerVersion: '4.163.0'
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy ${{ github.event_name == 'workflow_dispatch' && '--env preview' || '' }}
+          command: ${{ github.event_name == 'workflow_dispatch' && 'versions upload --preview-alias review' || 'deploy' }}
