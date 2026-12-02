@@ -64,7 +64,7 @@ export const recruit = (): Recruit => ({
       type: '正社員',
       items: [
         { key: `職種`, value: `製造正社員` },
-        { key: `勤務地`, value: `夙川本店 / 宝塚店 to table` },
+        { key: `勤務地`, value: `夙川本店 / to table 宝塚店` },
         {
           key: `給与`,
           value: `月給 230,000円から
