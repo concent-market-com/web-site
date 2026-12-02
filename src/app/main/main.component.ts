@@ -25,6 +25,8 @@ import { recruit } from '../../data/main/recruit';
 import { contact } from '../../data/main/contact';
 import { defaultContactModel } from '../../config/constant';
 
+import { setStoreStructuredData, stores } from '../shared/store-structured-data';
+
 @Component({
   selector: 'app-main',
   imports: [FormsModule, IonIcon, NgOptimizedImage, ReactiveFormsModule, ToParagraphPipe],
@@ -69,7 +71,10 @@ export class MainComponent implements OnInit {
   contact = signal<string[]>(contact());
   isSend = signal<boolean>(false);
 
+  readonly stores = stores;
+
   ngOnInit() {
+    setStoreStructuredData(this.document, '/');
     this.readyPrerender({
       title: 'コンセントマーケット | 西宮市夙川・宝塚のパン屋さん',
       description: '西宮市夙川・宝塚のパン屋さん「コンセントマーケット」。' + shukugawa().title,
@@ -149,8 +154,8 @@ export class MainComponent implements OnInit {
         content: meta.description.replace(/\r?\n/g, ''),
       },
       {
-        name: 'og:url',
-        content: domain,
+        property: 'og:url',
+        content: domain + '/',
       },
       {
         name: 'twitter:description',

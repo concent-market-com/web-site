@@ -104,7 +104,7 @@
         </li>
       </ul>
 
-      <h2>コンセントマーケット 夙川本店</h2>
+      <h2>{{ stores.shukugawa.name }}</h2>
       <div [innerHTML]="messages().shukigawa.message | toParagraph"></div>
 
       <div class="shop-information">
@@ -112,13 +112,19 @@
           <ul>
             <li>
               <ion-icon [icon]="icons.callOutline"></ion-icon
-              ><span>電話　<a href="tel:0798-23-0707">0798-23-0707</a></span>
+              ><span
+                >電話　<a [href]="'tel:' + stores.shukugawa.telephone">{{ stores.shukugawa.telephone }}</a></span
+              >
             </li>
             <li><ion-icon [icon]="icons.timeOutline"></ion-icon><span>営業時間　9:00〜18:00</span></li>
             <li><ion-icon [icon]="icons.lockClosedOutline"></ion-icon><span>定休日　月曜・火曜</span></li>
             <li>
               <ion-icon [icon]="icons.mapOutline"></ion-icon
-              ><span>〒662-0047　兵庫県西宮市寿町5-15（阪急「夙川」駅から徒歩3分）</span>
+              ><span
+                >〒{{ stores.shukugawa.address.postalCode }}　{{ stores.shukugawa.address.addressRegion
+                }}{{ stores.shukugawa.address.addressLocality
+                }}{{ stores.shukugawa.address.streetAddress }}（阪急「夙川」駅から徒歩3分）</span
+              >
             </li>
             <li>
               <ion-icon [icon]="icons.bagOutline"></ion-icon>
@@ -177,7 +183,7 @@
         </li>
       </ul>
 
-      <h2>コンセントマーケット to table 宝塚店</h2>
+      <h2>{{ stores.takarazuka.name }}</h2>
       <h3>ランチのご予約</h3>
 
       <div [innerHTML]="messages().takarazuka.message | toParagraph"></div>
@@ -187,13 +193,21 @@
           <ul>
             <li>
               <ion-icon [icon]="icons.callOutline"></ion-icon
-              ><span>電話　<a href="tel:0797-85-0208">0797-85-0208</a></span>
+              ><span
+                >電話　<a [href]="'tel:' + stores.takarazuka.telephone">{{ stores.takarazuka.telephone }}</a></span
+              >
             </li>
             <li><ion-icon [icon]="icons.timeOutline"></ion-icon><span>営業時間　9:00〜18:00</span></li>
             <li><ion-icon [icon]="icons.lockClosedOutline"></ion-icon><span>定休日　月曜・火曜</span></li>
             <li>
               <ion-icon [icon]="icons.mapOutline"></ion-icon
-              ><span>〒665-0844　兵庫県宝塚市武庫川町4-10（阪急「宝塚」駅から徒歩12分、JR「宝塚」駅から徒歩12分）</span>
+              ><span
+                >〒{{ stores.takarazuka.address.postalCode }}　{{ stores.takarazuka.address.addressRegion
+                }}{{ stores.takarazuka.address.addressLocality
+                }}{{
+                  stores.takarazuka.address.streetAddress
+                }}（阪急「宝塚」駅から徒歩12分、JR「宝塚」駅から徒歩12分）</span
+              >
             </li>
             <li>
               <ion-icon [icon]="icons.bagOutline"></ion-icon>

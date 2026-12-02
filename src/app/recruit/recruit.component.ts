@@ -25,6 +25,8 @@ import { firstValueFrom } from 'rxjs';
 import { recruit } from '../../data/recruit/recruit';
 import { contact } from '../../data/recruit/contact';
 
+import { setStoreStructuredData } from '../shared/store-structured-data';
+
 @Component({
   selector: 'app-recruit',
   imports: [FormsModule, IonIcon, NgOptimizedImage, ReactiveFormsModule, ToParagraphPipe],
@@ -67,6 +69,7 @@ export class RecruitComponent implements OnInit {
   isSend = signal<boolean>(false);
 
   ngOnInit() {
+    setStoreStructuredData(this.document, '/recruit/');
     this.readyPrerender({
       title: 'コンセントマーケット | 西宮市夙川・宝塚のパン屋さん',
       description: '西宮市夙川・宝塚のパン屋さん「コンセントマーケット」。' + lead().title,
@@ -146,8 +149,8 @@ export class RecruitComponent implements OnInit {
         content: meta.description.replace(/\r?\n/g, ''),
       },
       {
-        name: 'og:url',
-        content: domain,
+        property: 'og:url',
+        content: domain + '/recruit/',
       },
       {
         name: 'twitter:description',
